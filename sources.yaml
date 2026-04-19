@@ -1,0 +1,1010 @@
+# Documentation Sources Manifest
+# ================================
+# Uncomment the sources you want to fetch, or add your own.
+# See references/buckets.md for how to classify new sources.
+# See references/manifest-schema.md for field definitions.
+#
+# Quick start:
+#   1. Uncomment the sources you want
+#   2. python3 scripts/fetch.py --manifest sources.yaml --out ./docs --dry-run
+#   3. python3 scripts/fetch.py --manifest sources.yaml --out ./docs
+#   4. python3 scripts/verify.py --out ./docs
+#
+# Buckets:
+#   1-api          Auto-generated API reference — generate locally
+#   2-spa-repo     SPA with source repo on GitHub — git clone
+#   2-spa-bundle   SPA publisher offers offline bundle — download archive
+#   2-spa-render   SPA with no repo/bundle — Playwright fallback
+#   3-protected    Bot-protected — use official archive
+#   4-portal       Portal/hub page — do not fetch, resolve to real source
+#   5-static       Static HTML — wget mirror
+#
+# Methods:
+#   git      - git clone --depth 1 <url> <dest>
+#   wget     - wget --mirror with polite defaults
+#   curl     - curl -LO <url>, optional extract step
+#   rustup   - rustup component add <component>
+#   shell    - run arbitrary command, capture stdout to <dest>
+#   playwright - headless browser scrape (last resort)
+#   skip     - do not fetch; see `reason` field
+
+sources:
+
+  # ================================================================
+  # EXAMPLES — uncomment these to try the fetcher
+  # ================================================================
+
+  - name: python-docs
+    language: python
+    bucket: 2-spa-bundle
+    tier: 2
+    method: curl
+    url: https://docs.python.org/3/archives/python-3.14-docs-html.tar.bz2
+    dest: tier2-bundles/python-docs
+    extract: tar.bz2
+    note: Full Python documentation archive. Adjust version as needed.
+
+  - name: rust-book
+    language: rust
+    bucket: 5-static
+    tier: 1
+    method: wget
+    url: https://doc.rust-lang.org/book/
+    dest: tier1-git/rust-book
+
+  - name: airbnb-js-style
+    language: javascript
+    bucket: 2-spa-repo
+    tier: 1
+    method: git
+    url: https://github.com/airbnb/javascript
+    dest: tier1-git/airbnb-javascript
+
+  - name: google-java-style
+    language: java
+    bucket: 5-static
+    tier: 1
+    method: wget
+    url: https://google.github.io/styleguide/javaguide.html
+    dest: tier1-git/google-java-style
+
+  - name: cppreference
+    language: cpp
+    bucket: 3-protected
+    tier: 2
+    method: curl
+    url: https://github.com/PeterFeicht/cppreference-doc/releases/latest/download/html-book.tar.xz
+    dest: tier2-bundles/cppreference-html-book
+    extract: tar.xz
+    note: Official offline archive of cppreference.com. ~6MB compressed, ~350MB extracted. Covers C and C++.
+
+  - name: typescript-deep-dive
+    language: typescript
+    bucket: 2-spa-repo
+    tier: 1
+    method: git
+    url: https://github.com/basarat/typescript-book
+    dest: tier1-git/typescript-book
+
+  # ================================================================
+  # RUST — uncomment what you need
+  # ================================================================
+
+  # - name: rust-std
+  #   language: rust
+  #   bucket: 1-api
+  #   tier: 3
+  #   method: rustup
+  #   component: rust-docs
+  #   dest: tier3-generated/rust-std
+
+  # - name: rust-by-example
+  #   language: rust
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://doc.rust-lang.org/rust-by-example/
+  #   dest: tier1-git/rust-by-example
+
+  # - name: rust-api-guidelines
+  #   language: rust
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/rust-lang/api-guidelines
+  #   dest: tier1-git/rust-api-guidelines
+
+  # - name: rust-nomicon
+  #   language: rust
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/rust-lang/nomicon
+  #   dest: tier1-git/rust-nomicon
+
+  # - name: rust-cargo-book
+  #   language: rust
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/rust-lang/cargo
+  #   dest: tier1-git/cargo
+  #   note: Book source at src/doc/src/ within the repo
+
+  # - name: rust-reference
+  #   language: rust
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/rust-lang/reference
+  #   dest: tier1-git/rust-reference
+
+  # - name: rust-edition-guide
+  #   language: rust
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/rust-lang/edition-guide
+  #   dest: tier1-git/rust-edition-guide
+
+  # ================================================================
+  # PYTHON — uncomment what you need
+  # ================================================================
+
+  # - name: pep-index
+  #   language: python
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/python/peps
+  #   dest: tier1-git/peps
+
+  # - name: pep-8
+  #   language: python
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://peps.python.org/pep-0008/
+  #   dest: tier1-git/pep-0008
+
+  # - name: pep-20
+  #   language: python
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://peps.python.org/pep-0020/
+  #   dest: tier1-git/pep-0020
+
+  # - name: python-packaging
+  #   language: python
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/pypa/packaging.python.org
+  #   dest: tier1-git/packaging-python
+
+  # - name: python-guide
+  #   language: python
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/realpython/python-guide
+  #   dest: tier1-git/python-guide
+
+  # - name: python-typing
+  #   language: python
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://docs.python.org/3/library/typing.html
+  #   dest: tier1-git/python-typing
+
+  # ================================================================
+  # JAVA — uncomment what you need
+  # ================================================================
+
+  # - name: java-se-api
+  #   language: java
+  #   bucket: 1-api
+  #   tier: 2
+  #   method: curl
+  #   url: https://download.java.net/java/GA/jdk21.0.2/f2283984656d49d69e91c558476027ac/13/GPL/openjdk-21.0.2_doc-all.zip
+  #   dest: tier2-bundles/openjdk-21-doc-all
+  #   extract: zip
+  #   note: Full Javadoc for JDK 21. Update URL when newer LTS ships.
+
+  # - name: java-tutorial
+  #   language: java
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://docs.oracle.com/javase/tutorial/
+  #   dest: tier1-git/java-tutorial
+
+  # ================================================================
+  # KOTLIN — uncomment what you need
+  # ================================================================
+
+  # - name: kotlin-web-site
+  #   language: kotlin
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/JetBrains/kotlin-web-site
+  #   dest: tier1-git/kotlin-web-site
+  #   note: Markdown source at docs/topics/ — covers coding conventions, idioms, and full docs.
+
+  # - name: kotlin-coding-conventions
+  #   language: kotlin
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://kotlinlang.org/docs/coding-conventions.html
+  #   dest: tier1-git/kotlin-coding-conventions
+
+  # - name: kotlin-idioms
+  #   language: kotlin
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://kotlinlang.org/docs/idioms.html
+  #   dest: tier1-git/kotlin-idioms
+
+  # ================================================================
+  # C++ — uncomment what you need
+  # ================================================================
+
+  # - name: cpp-core-guidelines
+  #   language: cpp
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/isocpp/CppCoreGuidelines
+  #   dest: tier1-git/cpp-core-guidelines
+
+  # - name: google-cpp-style
+  #   language: cpp
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://google.github.io/styleguide/cppguide.html
+  #   dest: tier1-git/google-cpp-style
+
+  # - name: llvm-coding-standards
+  #   language: cpp
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://llvm.org/docs/CodingStandards.html
+  #   dest: tier1-git/llvm-coding-standards
+
+  # ================================================================
+  # C — uncomment what you need
+  # ================================================================
+
+  # - name: cppreference-c
+  #   language: c
+  #   bucket: 3-protected
+  #   method: skip
+  #   reason: Covered by cppreference html-book bundle above — C section is included.
+
+  # - name: gnu-c-manual
+  #   language: c
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html
+  #   dest: tier1-git/gnu-c-manual
+
+  # - name: sei-cert-c
+  #   language: c
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://wiki.sei.cmu.edu/confluence/display/c/SEI+CERT+C+Coding+Standard
+  #   dest: tier1-git/sei-cert-c
+
+  # ================================================================
+  # JAVASCRIPT — uncomment what you need
+  # ================================================================
+
+  # - name: mdn-javascript
+  #   language: javascript
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/mdn/content
+  #   dest: tier1-git/mdn-content
+  #   note: All of MDN as markdown. Filter to files/en-us/web/javascript/ for JS only.
+
+  # - name: ecmascript-spec
+  #   language: javascript
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/tc39/ecma262
+  #   dest: tier1-git/ecma262
+
+  # - name: google-js-style
+  #   language: javascript
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://google.github.io/styleguide/jsguide.html
+  #   dest: tier1-git/google-js-style
+
+  # - name: nodejs-docs
+  #   language: javascript
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/nodejs/node
+  #   dest: tier1-git/nodejs
+  #   note: API docs at doc/api/*.md
+
+  # ================================================================
+  # TYPESCRIPT — uncomment what you need
+  # ================================================================
+
+  # - name: typescript-handbook
+  #   language: typescript
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/microsoft/TypeScript-Website
+  #   dest: tier1-git/typescript-website
+  #   note: Handbook + tsconfig reference + Do's and Don'ts all live in packages/documentation/copy/
+
+  # - name: typescript-dos-donts
+  #   language: typescript
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html
+  #   dest: tier1-git/typescript-dos-donts
+
+  # - name: tsconfig-reference
+  #   language: typescript
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://www.typescriptlang.org/tsconfig
+  #   dest: tier1-git/tsconfig-reference
+
+  # ================================================================
+  # GO — uncomment what you need
+  # ================================================================
+
+  # - name: go-tour
+  #   language: go
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/golang/tour
+  #   dest: tier1-git/go-tour
+
+  # - name: effective-go
+  #   language: go
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://go.dev/doc/effective_go
+  #   dest: tier1-git/effective-go
+
+  # - name: go-code-review-comments
+  #   language: go
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://go.dev/wiki/CodeReviewComments
+  #   dest: tier1-git/go-code-review-comments
+
+  # - name: go-spec
+  #   language: go
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://go.dev/ref/spec
+  #   dest: tier1-git/go-spec
+
+  # - name: go-stdlib
+  #   language: go
+  #   bucket: 1-api
+  #   tier: 3
+  #   method: shell
+  #   command: |
+  #     for pkg in fmt net/http encoding/json io os context sync errors; do
+  #       go doc -all "$pkg" > "$DEST/$(echo $pkg | tr '/' '_').txt"
+  #     done
+  #   dest: tier3-generated/go-stdlib
+
+  # ================================================================
+  # SWIFT — uncomment what you need
+  # ================================================================
+
+  # - name: swift-book
+  #   language: swift
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/swiftlang/swift-book
+  #   dest: tier1-git/swift-book
+
+  # - name: swift-api-design-guidelines
+  #   language: swift
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://www.swift.org/documentation/api-design-guidelines/
+  #   dest: tier1-git/swift-api-design-guidelines
+
+  # ================================================================
+  # SQL — uncomment what you need
+  # ================================================================
+
+  # - name: postgresql-docs
+  #   language: sql
+  #   bucket: 2-spa-bundle
+  #   tier: 2
+  #   method: curl
+  #   url: https://www.postgresql.org/files/documentation/pdf/17/postgresql-17-A4.pdf
+  #   dest: tier2-bundles/postgresql-17-A4.pdf
+
+  # - name: mysql-refman
+  #   language: sql
+  #   bucket: 2-spa-bundle
+  #   tier: 2
+  #   method: curl
+  #   url: https://dev.mysql.com/doc/refman/8.0/en/refman-8.0-en.html-chapter.tar.gz
+  #   dest: tier2-bundles/mysql-refman
+  #   extract: tar.gz
+
+  # - name: sqlite-docs
+  #   language: sql
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://www.sqlite.org/docs.html
+  #   dest: tier1-git/sqlite-docs
+
+  # - name: sql-style-guide
+  #   language: sql
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/treffynnon/sqlstyle.guide
+  #   dest: tier1-git/sql-style-guide
+
+  # - name: use-the-index-luke
+  #   language: sql
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://use-the-index-luke.com/
+  #   dest: tier1-git/use-the-index-luke
+
+  # ================================================================
+  # PHP — uncomment what you need
+  # ================================================================
+
+  # - name: php-manual
+  #   language: php
+  #   bucket: 2-spa-bundle
+  #   tier: 2
+  #   method: curl
+  #   url: https://www.php.net/distributions/manual/php_manual_en.html.gz
+  #   dest: tier2-bundles
+  #   extract: gz
+  #   note: Full PHP manual as single HTML file (~20MB compressed).
+
+  # - name: php-the-right-way
+  #   language: php
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/codeguy/php-the-right-way
+  #   dest: tier1-git/php-the-right-way
+
+  # - name: psr-standards
+  #   language: php
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/php-fig/fig-standards
+  #   dest: tier1-git/psr-standards
+
+  # ================================================================
+  # RUBY — uncomment what you need
+  # ================================================================
+
+  # - name: ruby-style-guide
+  #   language: ruby
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/rubocop/ruby-style-guide
+  #   dest: tier1-git/ruby-style-guide
+
+  # - name: rails-guides
+  #   language: ruby
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/rails/rails
+  #   dest: tier1-git/rails
+  #   note: Guides at guides/source/ as .md
+
+  # - name: ruby-core-api
+  #   language: ruby
+  #   bucket: 1-api
+  #   tier: 3
+  #   method: shell
+  #   command: |
+  #     git clone --depth 1 https://github.com/ruby/ruby "$DEST"
+  #     cd "$DEST" && rdoc --all --output "$DEST-docs"
+  #   dest: tier3-generated/ruby-core
+
+  # ================================================================
+  # C# — uncomment what you need
+  # ================================================================
+
+  # - name: csharp-docs
+  #   language: csharp
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/dotnet/docs
+  #   dest: tier1-git/csharp-docs
+
+  # - name: csharp-coding-conventions
+  #   language: csharp
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions
+  #   dest: tier1-git/csharp-coding-conventions
+
+  # - name: csharp-language-reference
+  #   language: csharp
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
+  #   dest: tier1-git/csharp-language-reference
+
+  # - name: dotnet-framework-design-guidelines
+  #   language: csharp
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/
+  #   dest: tier1-git/dotnet-framework-design-guidelines
+
+  # ================================================================
+  # BASH / SHELL — uncomment what you need
+  # ================================================================
+
+  # - name: bash-manual
+  #   language: bash
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://www.gnu.org/software/bash/manual/bash.html
+  #   dest: tier1-git/bash-manual
+
+  # - name: google-shell-style
+  #   language: bash
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://google.github.io/styleguide/shellguide.html
+  #   dest: tier1-git/google-shell-style
+
+  # - name: shellcheck
+  #   language: bash
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/koalaman/shellcheck
+  #   dest: tier1-git/shellcheck
+
+  # - name: zsh-manual
+  #   language: zsh
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://zsh.sourceforge.io/Doc/
+  #   dest: tier1-git/zsh-manual
+
+  # - name: fish-docs
+  #   language: fish
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/fish-shell/fish-shell
+  #   dest: tier1-git/fish-docs
+
+  # ================================================================
+  # OTHER LANGUAGES — uncomment what you need
+  # ================================================================
+
+  # - name: dart-docs
+  #   language: dart
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/dart-lang/site-www
+  #   dest: tier1-git/dart-docs
+
+  # - name: flutter-docs
+  #   language: flutter
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/flutter/website
+  #   dest: tier1-git/flutter-docs
+
+  # - name: elixir-docs
+  #   language: elixir
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/elixir-lang/elixir-lang.github.com
+  #   dest: tier1-git/elixir-docs
+
+  # - name: clojure-docs
+  #   language: clojure
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/clojure/clojure-site
+  #   dest: tier1-git/clojure-docs
+
+  # - name: clojure-style-guide
+  #   language: clojure
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/bbatsov/clojure-style-guide
+  #   dest: tier1-git/clojure-style-guide
+
+  # - name: scala-docs
+  #   language: scala
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/scala/docs.scala-lang
+  #   dest: tier1-git/scala-docs
+
+  # - name: julia-docs
+  #   language: julia
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/JuliaLang/julia
+  #   dest: tier1-git/julia-docs
+
+  # - name: ocaml-docs
+  #   language: ocaml
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/ocaml/ocaml.org
+  #   dest: tier1-git/ocaml-docs
+
+  # - name: nim-docs
+  #   language: nim
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/nim-lang/nim
+  #   dest: tier1-git/nim-docs
+
+  # - name: crystal-docs
+  #   language: crystal
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/crystal-lang/crystal-book
+  #   dest: tier1-git/crystal-docs
+
+  # - name: zig-docs
+  #   language: zig
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://ziglang.org/documentation/master/
+  #   dest: tier1-git/zig-docs
+
+  # - name: powershell-docs
+  #   language: powershell
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/MicrosoftDocs/PowerShell-Docs
+  #   dest: tier1-git/powershell-docs
+
+  # - name: powershell-practice-style
+  #   language: powershell
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/PoshCode/PowerShellPracticeAndStyle
+  #   dest: tier1-git/powershell-practice-style
+
+  # - name: lua-manual
+  #   language: lua
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://www.lua.org/manual/5.4/
+  #   dest: tier1-git/lua-manual
+
+  # - name: programming-in-lua
+  #   language: lua
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://www.lua.org/pil/contents.html
+  #   dest: tier1-git/programming-in-lua
+
+  # - name: cabal-user-guide
+  #   language: haskell
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/haskell/cabal
+  #   dest: tier1-git/cabal-user-guide
+
+  # - name: r-manuals
+  #   language: r
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://cran.r-project.org/manuals.html
+  #   dest: tier1-git/r-manuals
+
+  # - name: tidyverse-style-guide
+  #   language: r
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/tidyverse/style
+  #   dest: tier1-git/tidyverse-style-guide
+
+  # - name: r4ds
+  #   language: r
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/hadley/r4ds
+  #   dest: tier1-git/r4ds
+
+  # ================================================================
+  # WEB / SPECS — uncomment what you need
+  # ================================================================
+
+  # - name: svelte
+  #   language: svelte
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/sveltejs/svelte
+  #   dest: tier1-git/svelte
+
+  # - name: sveltekit
+  #   language: svelte
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/sveltejs/kit
+  #   dest: tier1-git/sveltekit
+
+  # - name: whatwg-html
+  #   language: web
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/whatwg/html
+  #   dest: tier1-git/whatwg-html
+
+  # - name: web-dev
+  #   language: web
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/GoogleChrome/web.dev
+  #   dest: tier1-git/web-dev
+
+  # - name: graphql
+  #   language: graphql
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/graphql/graphql-spec
+  #   dest: tier1-git/graphql
+
+  # - name: protobuf
+  #   language: protobuf
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/protocolbuffers/protobuf
+  #   dest: tier1-git/protobuf
+
+  # - name: openapi-spec
+  #   language: openapi
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/OAI/OpenAPI-Specification
+  #   dest: tier1-git/openapi-spec
+
+  # - name: json-schema
+  #   language: json
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/json-schema-org/json-schema-spec
+  #   dest: tier1-git/json-schema
+
+  # - name: toml-spec
+  #   language: toml
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/toml-lang/toml
+  #   dest: tier1-git/toml-spec
+
+  # - name: yaml-spec
+  #   language: yaml
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://yaml.org/spec/
+  #   dest: tier1-git/yaml-spec
+
+  # ================================================================
+  # DEVOPS / TOOLS — uncomment what you need
+  # ================================================================
+
+  # - name: nix-dev
+  #   language: nix
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/NixOS/nix
+  #   dest: tier1-git/nix-dev
+
+  # - name: nix-manual
+  #   language: nix
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/NixOS/nixpkgs
+  #   dest: tier1-git/nix-manual
+
+  # - name: dockerfile-reference
+  #   language: docker
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/moby/buildkit
+  #   dest: tier1-git/dockerfile-reference
+
+  # - name: cmake-docs
+  #   language: cmake
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/Kitware/CMake
+  #   dest: tier1-git/cmake-docs
+
+  # - name: terraform-hcl
+  #   language: terraform
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://developer.hashicorp.com/terraform/language
+  #   dest: tier1-git/terraform-hcl
+
+  # - name: gnu-make
+  #   language: make
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://www.gnu.org/software/make/manual/
+  #   dest: tier1-git/gnu-make
+
+  # - name: regex-info
+  #   language: regex
+  #   bucket: 5-static
+  #   tier: 1
+  #   method: wget
+  #   url: https://www.regular-expressions.info/tutorial.html
+  #   dest: tier1-git/regex-info
+
+  # ================================================================
+  # AGGREGATORS / CROSS-CUTTING — uncomment what you need
+  # ================================================================
+
+  # - name: awesome-lists
+  #   language: all
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/sindresorhus/awesome
+  #   dest: tier1-git/awesome-lists
+
+  # - name: google-style-guides
+  #   language: all
+  #   bucket: 2-spa-repo
+  #   tier: 1
+  #   method: git
+  #   url: https://github.com/google/styleguide
+  #   dest: tier1-git/google-styleguide
+
+  # - name: devdocs
+  #   language: all
+  #   bucket: 1-api
+  #   tier: 2
+  #   method: shell
+  #   command: |
+  #     git clone --depth 1 https://github.com/freeCodeCamp/devdocs "$DEST"
+  #     cd "$DEST" && bundle install 2>/dev/null
+  #     cd "$DEST" && thor docs:download --all 2>/dev/null || true
+  #   dest: tier2-bundles/devdocs
+  #   note: Requires Ruby + bundler. Downloads all doc sets from devdocs.io as JSON.
+
+  # ================================================================
+  # PORTALS (SKIP) — these pages have no content, just links
+  # ================================================================
+
+  # - name: java-docs-portal
+  #   language: java
+  #   bucket: 4-portal
+  #   method: skip
+  #   reason: Portal page. Real content is in java-se-api bundle and java-tutorial.
+  #   url: https://docs.oracle.com/en/java/
+
+  # - name: kotlin-docs-portal
+  #   language: kotlin
+  #   bucket: 4-portal
+  #   method: skip
+  #   reason: Portal page. Real content in kotlin-web-site repo.
+  #   url: https://kotlinlang.org/docs/home.html
+
+  # - name: swift-docs-portal
+  #   language: swift
+  #   bucket: 4-portal
+  #   method: skip
+  #   reason: Portal page. Real content in swift-book repo.
+  #   url: https://www.swift.org/documentation/
+
+  # - name: go-docs-portal
+  #   language: go
+  #   bucket: 4-portal
+  #   method: skip
+  #   reason: Portal page. Real content is in effective-go, go-spec, go-tour.
+  #   url: https://go.dev/doc/
+
+  # - name: isocpp-portal
+  #   language: cpp
+  #   bucket: 4-portal
+  #   method: skip
+  #   reason: News/announcements portal. Real content is cppreference and core guidelines.
+  #   url: https://isocpp.org/
+
+  # - name: haskell-docs-portal
+  #   language: haskell
+  #   bucket: 4-portal
+  #   method: skip
+  #   reason: Portal page. Use learn-you-a-haskell and cabal-user-guide instead.
+  #   url: https://www.haskell.org/documentation/
+
+  # - name: ruby-docs-portal
+  #   language: ruby
+  #   bucket: 4-portal
+  #   method: skip
+  #   reason: Portal page. Use ruby-style-guide and rails-guides instead.
+  #   url: https://www.ruby-lang.org/en/documentation/
