@@ -13,6 +13,26 @@ pages, and portal pages return link hubs with no real content.
 This skill classifies each documentation source into one of seven buckets
 and fetches each with the right tool.
 
+## What is included
+
+`sources.yaml` ships with **121 pre-configured sources across ~40 languages**, ready to uncomment and fetch:
+
+| Category | Languages |
+|----------|----------|
+| Systems | Rust, C, C++, Zig, Nim |
+| Web | JavaScript, TypeScript, HTML/CSS, Svelte, Dart, Flutter |
+| Backend | Python, Java, Go, C#, PHP, Ruby, Elixir, Clojure |
+| JVM/FP | Kotlin, Scala, Clojure, OCaml, Haskell, Julia |
+| Mobile | Swift, Kotlin, Dart/Flutter |
+| Shell | Bash, Zsh, Fish, PowerShell |
+| Data | SQL (PostgreSQL, MySQL, SQLite, T-SQL), R |
+| Infra | Docker, Terraform, CMake, Nix |
+| Specs | GraphQL, Protobuf, OpenAPI, JSON Schema, TOML, YAML |
+| Cross-cutting | MDN, Google Style Guides, Awesome Lists |
+
+Uncomment what you need, leave the rest. Every source is pre-classified into the right bucket.
+
+
 ## Skill layout
 
 ```
